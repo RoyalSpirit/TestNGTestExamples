@@ -28,12 +28,13 @@ public class PriorityExecutionOrderClass
 
     @Test (priority = 1)
     public void signIn () {
-        String consentButtonXpath = "//button[contains(@class,'consent')]";
-
-        wait.until(
-                ExpectedConditions.visibilityOfElementLocated(By.xpath(consentButtonXpath)));
-        WebElement element = driver.findElement(By.xpath(consentButtonXpath));
-        element.click();
+        // Consent form if appears
+//        String consentButtonXpath = "//button[contains(@class,'consent')]";
+//
+//        wait.until(
+//                ExpectedConditions.visibilityOfElementLocated(By.xpath(consentButtonXpath)));
+//        WebElement element = driver.findElement(By.xpath(consentButtonXpath));
+//        element.click();
 
         driver.findElement(By.xpath("//a[normalize-space(text())='Signup / Login']")).click();
 
