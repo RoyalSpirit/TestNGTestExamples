@@ -61,13 +61,16 @@ public class ExecutionWithAssertionsClass
 
     @Test(priority = 2)
     public void testHomePageVerification() {
-        softAssert.assertEquals(true, false, "The Success logged in user text is incorrect");
+        WebElement loggedUser = driver.findElement(By.xpath("//i[contains(@class,'user')]/following-sibling::b"));
+
+        softAssert.assertEquals(loggedUser.getText(),"TestNGTestUser", "The Success logged in user text is incorrect");
         System.out.println("2. Verify if the user is logged in");
 
-        softAssert.assertFalse(false, "The Logout link is not displayed");
+        softAssert.assertFalse(loggedUser.getText().equals("root"), "The Logout link is not displayed");
         System.out.println("3. Verify if the Logout link is displayed");
 
-        softAssert.assertTrue(false, "The Delete Account link is not displayed");
+        softAssert.assertTrue(driver.findElement(By.xpath("//i[contains(@class,'lock')]/..")).getText().contains("Logout"),
+                "The Delete Account link is not displayed");
         System.out.println("4. Verify if the Delete Account link is displayed");
 
         softAssert.assertAll();
